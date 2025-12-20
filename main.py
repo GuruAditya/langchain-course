@@ -3,9 +3,10 @@ from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_core.messages import HumanMessage
 from langchain_google_genai import ChatGoogleGenerativeAI 
+from tavily import TavilyClient
 load_dotenv()
 
-
+tavily=TavilyClient()
 @tool
 def search(query: str)->str:
     """
@@ -16,7 +17,7 @@ def search(query: str)->str:
         the search result  
     """
     print(f"Searching for {query}")
-    return "Tokyo weather is Sunny"
+    return tavily.search(query=query)
 
 llm=ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)
 tools=[search]
